@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A photo field survey. Read the landscape and log your bearing.">
+<meta name="theme-color" content="#18251e">
+<title>Fieldbearing | Photo field survey</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='9' width='40' height='40' fill='%23dbe799'/%3E%3Cpath d='m26 12-3 11-11 5 5-11z' stroke='%2318251e' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="world.js"></script><script defer src="media.js"></script><script defer src="game.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="./index.html" aria-label="Fieldbearing home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="m30 16-4 11-10 5 5-11zM24 4v5m0 30v5M4 24h5m30 0h5"/></svg><span>field<span class="accent">bearing</span><small>PHOTO FIELD SURVEY</small></span></a>
+  <div class="mast-meta"><span class="led"></span><span>FIELD KIT <strong>v0.1.0</strong></span></div>
+</div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div><p class="kicker"><span></span> THE FIELD DESK</p><h1 id="title">Somewhere on Earth<span>.</span></h1><p class="sub">Read the landscape. Tune into clues if you need them. Log your bearing.</p></div>
+    <div class="modes" aria-label="Start a new survey"><button id="daily" type="button" class="mode" aria-pressed="true">Daily survey</button><button id="random" type="button" class="mode" aria-pressed="false">New expedition</button></div>
+  </section>
+  <p id="announce" class="sr" role="status"></p>
+  <div id="game" class="layout">
+    <section class="scene panel" aria-labelledby="scene-title">
+      <div class="section-head"><div><p class="kicker" id="survey-label">01 / OBSERVATION</p><h2 id="scene-title">Survey point <span id="num">01</span></h2></div><div class="ledger"><span>FIELD SCORE</span><strong id="total">0</strong></div></div>
+      <div id="viewer" class="viewer" aria-label="Landscape observation">
+        <img id="photo" alt="Landscape to identify in this round" draggable="false"><canvas id="sphere" aria-label="Interactive 360 degree landscape to identify" hidden></canvas>
+        <div class="view-tag"><span class="led"></span><span id="view-label">FIELD PHOTO</span></div>
+        <div id="scene-controls" class="scene-controls"><button id="look-left" type="button" aria-label="Look left">‹</button><button id="look-right" type="button" aria-label="Look right">›</button></div>
+      </div>
+      <div class="scene-notes"><span id="scene-tip">Inspect the scene</span><div class="notches" id="notches" aria-label="Survey progress"></div></div>
+      <div id="signals" class="signals">
+        <div class="signals-title"><span class="signal-icon" aria-hidden="true">◌</span><div><h3>Signal desk</h3><p>Buy clues with your round score.</p></div></div>
+        <div class="signal-actions"><button type="button" id="signal-zone">Region <span>−150</span></button><button type="button" id="signal-detail">Field note <span>−300</span></button></div>
+        <div id="signal-notes" class="signal-notes" hidden></div>
+      </div>
+      <div id="reveal" class="reveal" hidden>
+        <p class="kicker">SURVEY ENTRY LOGGED</p><h3 id="location"></h3><p id="credit"></p>
+      </div>
+    </section>
+    <section class="target panel" aria-labelledby="target-title">
+      <div class="section-head"><div><p class="kicker">02 / BEARING</p><h2 id="target-title">Mark your map</h2></div><div class="zoom"><button id="zoom-in" type="button" aria-label="Zoom in on guess or map centre">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset the map view">⌂</button></div></div>
+      <div class="map" id="mapbox">
+        <svg id="map" aria-label="World map. Click or tap to place a pin. With the map focused, use arrow keys to set or move your pin, and plus or minus to zoom." role="group" tabindex="0" viewBox="0 0 720 310" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="map-status"><span id="pin-status">Tap the map to drop a pin.</span><span class="map-caption">NATURAL EARTH</span></div>
+      <div id="round-result" class="round-result" hidden><div><small>OFF TARGET</small><strong id="distance"></strong></div><div><small>POINTS EARNED</small><strong id="points"></strong></div></div>
+      <button type="button" id="submit" class="primary" disabled><span>Log bearing</span><span aria-hidden="true">↗</span></button>
+      <p class="target-tip" id="target-tip">Closer pins earn more points. Zoom in for precision.</p>
+    </section>
+  </div>
+  <section id="summary" class="summary panel" aria-labelledby="finish" hidden>
+    <p class="kicker">TRANSMISSION COMPLETE</p><h2 id="finish" tabindex="-1">Survey logged<span>.</span></h2><p class="summary-total"><strong id="final-total"></strong><span> / 5,000 points</span></p><p id="best"></p>
+    <ol id="log" class="log"></ol>
+    <div class="summary-actions"><button class="primary" type="button" id="new-run">New expedition <span aria-hidden="true">↗</span></button><button type="button" class="mode" id="redo-daily">Play daily survey</button></div>
+  </section>
+  <footer><p>FIELD KIT / 12 SCENES · 5 PER SURVEY</p><details><summary>How to play</summary><p>Explore the photo, place a pin and log your bearing. A perfect pin earns 1,000 points. Region clues cost 150 and field notes cost 300, deducted from that round's points down to zero. The daily survey uses the same five scenes worldwide for each UTC date; a new expedition picks a fresh set. Best scores are stored only on this browser.</p><p>Keyboard: focus the map and use arrows to place or move the pin (hold Shift for coarser steps). Use + and − to zoom.</p></details><details id="sources"><summary>Photo &amp; map credits</summary><p>Credits include location names. Photographs keep their individual licences and are separate from the code licence. Copies were resized or recompressed and are sometimes framed or projected in the viewer.</p><ul id="credits-list"></ul><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Map data: Natural Earth, public domain</a></details></footer>
+</main>
+</body>
+</html>
