@@ -1,5 +1,11 @@
 # Fieldbearing
 
+[Watch the 8 second promo](promo/promo.mp4)
+
+![Synthetic illustration of Fieldbearing scene inspection and Signal desk costs](screenshots/inspect-the-scene.png)
+
+![Synthetic screenshot of a fictional Fieldbearing final survey log](screenshots/survey-log.png)
+
 Read the landscape. Tune into clues. Log your bearing.
 
 Fieldbearing is a browser-based photo field survey. A survey takes you through five locations. Inspect the scene, drop a pin on the map and log your bearing. Some scenes are 360° panoramas you can drag to explore; others are wide or still photographs.
