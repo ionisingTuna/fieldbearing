@@ -1,5 +1,7 @@
 # Fieldbearing
 
+https://github.com/user-attachments/assets/a2c9617d-5724-497b-a865-f7fea2b49882
+
 [Watch the 8 second promo](promo/promo.mp4)
 
 ![Synthetic illustration of Fieldbearing scene inspection and Signal desk costs](screenshots/inspect-the-scene.png)
